@@ -1,42 +1,77 @@
-# sv
+# Log Ingestor & Query Interface
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A full-stack log ingestion and search system.
 
-## Creating a project
+## Tech Stack
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Backend: Node.js, Express, TypeScript, Elasticsearch
+- Frontend: SvelteKit, Tailwind CSS
+- Infra: Docker
 
-```sh
-# create a new project
-npx sv create my-app
+---
+
+## Setup Instructions
+
+### Backend
+
+```bash
+git clone https://github.com/Bhupen12/log-ingestor-api.git
+cd <backend-folder>
+pnpm i
+docker compose up -d
+pnpm dev
 ```
 
-To recreate this project with the same configuration:
+Backend runs on: http://localhost:3000
 
-```sh
-# recreate this project
-pnpm dlx sv@0.15.1 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:none" sveltekit-adapter="adapter:node" --install pnpm .
+---
+
+### API Testing
+
+All endpoints are available in:
+
+```
+api.rest
 ```
 
-## Developing
+Use it to test ingestion and search APIs.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+---
 
-```sh
-npm run dev
+### Frontend
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+```bash
+git clone https://github.com/Bhupen12/log-ingestor-ui.git
+cd <frontend-folder>
+pnpm i
+pnpm dev
 ```
 
-## Building
+Frontend runs on: http://localhost:5173
 
-To create a production version of your app:
+---
 
-```sh
-npm run build
+## Features
+
+- Log ingestion via HTTP
+- Full-text search
+- Structured filtering
+- Date range filtering
+- Pagination
+- Clean UI
+
+---
+
+## Example Query
+
+```bash
+GET /logs?level=error&message=connect&from=0&size=10
 ```
 
-You can preview the production build with `npm run preview`.
+---
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Notes
+
+- Elasticsearch runs in single-node mode
+- Uses optimized index mapping
+- Pagination uses from + size
